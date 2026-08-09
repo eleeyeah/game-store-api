@@ -1,15 +1,18 @@
+using GameStoreApi.Data;
 using GameStoreApi.Dtos;
+using GameStoreApi.Models;
 
 namespace GameStoreApi.Endpoints;
 
 public static class GamesEndpoints
 {
     private const string GetGameEndpointName = "GetGame";
-    
-    private static readonly List<GameDto> Games = [
-        new (1, "StreetFighter", "Fighting", 100.00M, new DateOnly(2023, 1, 1)),
-        new (2, "Super Mario", "Platform", 200.00M, new DateOnly(2022, 12, 15)),
-        new (3, "Pokemon", "RPG", 300.00M, new DateOnly(2022, 11, 20))
+
+    private static readonly List<GameDto> Games =
+    [
+        new(1, "StreetFighter", "Fighting", 100.00M, new DateOnly(2023, 1, 1)),
+        new(2, "Super Mario", "Platform", 200.00M, new DateOnly(2022, 12, 15)),
+        new(3, "Pokemon", "RPG", 300.00M, new DateOnly(2022, 11, 20))
     ];
 
     public static void MapGamesEndpoints(this WebApplication app) // this is a static method to define the endpoints
@@ -27,20 +30,29 @@ public static class GamesEndpoints
             .WithName(GetGameEndpointName);
 
 // POST /games
-        group.MapPost("/", (CreateGameDto newGame) =>
+        group.MapPost("/", (CreateGameDto newGame, GameStoreContext dbContext) =>
         {
+            Game game = new()
+            {
+                Name = newGame.Name,
+                GenreId = newGame.GenreId,
+                Price = newGame.Price,
+                ReleaseDate = newGame.ReleaseDate
+            };
             
-            GameDto game = new(
-                Games.Count + 1,
-                newGame.Name,
-                newGame.Genre,
-                newGame.Price,
-                newGame.ReleaseDate
+            // insert into db and save 
+            dbContext.Games.Add(game);
+            dbContext.SaveChanges();
+
+            GameDetailsDto gameDto = new(
+                game.Id,
+                game.Name,
+                game.GenreId,
+                game.Price,
+                game.ReleaseDate
             );
 
-            Games.Add(game);
-
-            return Results.CreatedAtRoute(GetGameEndpointName, new { id = game.Id }, game);
+            return Results.CreatedAtRoute(GetGameEndpointName, new { id = gameDto.Id }, gameDto);
         });
 
 // PUT /games/{id}
@@ -53,13 +65,13 @@ public static class GamesEndpoints
                 return Results.NotFound();
             }
 
-            Games[index] = new GameDto(
-                id, 
+            /*Games[index] = new GameDto(
+                id,
                 updatedGame.Name,
-                updatedGame.Genre,
+                updatedGame.GenreId,
                 updatedGame.Price,
                 updatedGame.ReleaseDate
-            );
+            );*/
             return Results.NoContent();
         });
 

@@ -1,5 +1,5 @@
-using Microsoft.EntityFrameworkCore;
 using GameStoreApi.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace GameStoreApi.Data;
 
@@ -12,16 +12,24 @@ public static class DataExtensions
         using var scope = app.Services.CreateScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<GameStoreContext>();
         dbContext.Database.Migrate();
-        
     }
 
     public static void AddGameStoreDb(this WebApplicationBuilder builder)
     {
         // This is the connection string used to connect to the database
-        var connString = builder.Configuration.GetConnectionString("GameStore");
-        
+        var connString =
+            builder.Configuration
+                .GetConnectionString(
+                    "GameStore");
+
+
+        // Registers GameStoreContext with the Npgsql provider (no DB call yet).
+        // Lifetime is Scoped: one DbContext per request, created and disposed with the request.
+        // DbContext is not thread-safe, so sharing one across requests would cause concurrency bugs.
+        // Physical DB connections are still pooled/reused by Npgsql; we do not keep a long-lived DbContext.
         builder.Services.AddNpgsql<GameStoreContext>(
             connString,
+            // The optionsAction is a lambda function that configures the DbContext
             optionsAction: options => options.UseSeeding((context, _) =>
             {
                 // TODO refactor later
@@ -39,6 +47,5 @@ public static class DataExtensions
                 }
             })
         );
-
     }
 }

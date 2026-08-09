@@ -11,7 +11,6 @@ public class GameStoreContext(DbContextOptions<GameStoreContext> options) : DbCo
     /// This is how we define the tables in the database using EF Core.
     /// We use the object DbSet to save and query data from the database
     public DbSet<Game> Games => Set<Game>();
-    
-    public DbSet<Genre> Genres => Set<Genre>();
 
+    public DbSet<Genre> Genres => Set<Genre>();
 }
