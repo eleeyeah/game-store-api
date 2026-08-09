@@ -1,16 +1,20 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace GameStoreApi.Models;
 
 public class Game
 {
-    public int Id { get; set; }
+    public int Id { get; init; }
     
-    public required string Name { get; set; }
+    [MaxLength(50)]
+    public required string Name { get; init; }
     
-    public Genre? Genre { get; set; }  // Nullable because Genre is an optional relationship in the database
+    public Genre? Genre { get; init; }  // We can use nullable because Genre is an optional relationship in the database
     
-    public int GenreId { get; set; } // We still need a foreign key property to establish the relationship in the database
+    public int GenreId { get; init; } // We still need a foreign key property to establish the relationship in the database
     
-    public decimal Price { get; set; }
+    [Range(0, 1000)]
+    public decimal Price { get; init; }
     
-    public DateOnly ReleaseDate { get; set; }
+    public DateOnly ReleaseDate { get; init; }
 }

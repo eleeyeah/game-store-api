@@ -1,8 +1,11 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace GameStoreApi.Models;
 
 public class Genre
 {
-    public int Id { get; set; }
+    public int Id { get; init; }
     
-    public required string Name { get; set; }
+    [MaxLength(20)]
+    public required string Name { get; init; }
 }
