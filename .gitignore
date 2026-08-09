@@ -1,0 +1,12 @@
+
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+
+# IDE
+.idea/
+*.DotSettings.user
+
+# Build
+bin/
+obj/

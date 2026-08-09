@@ -1,0 +1,29 @@
+GET http://localhost:5225/games
+
+###
+GET http://localhost:5225/games/5
+
+###
+POST localhost:5225/games
+Content-Type: application/json
+
+{
+    "name": "The Legend of Zelda: Breath of the Wild",
+    "genre": "Action-Adventure",
+    "price": 59.99,
+    "releaseDate": "2017-03-03"
+}
+
+###
+PUT localhost:5225/games/1
+Content-Type: application/json
+
+{
+    "name": "Updated StreetFighter",
+    "genre": "Fighting",
+    "price": 50.00,
+    "releaseDate": "2023-01-01"
+  }
+
+###
+DELETE localhost:5225/games/1
