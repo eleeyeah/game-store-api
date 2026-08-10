@@ -14,6 +14,7 @@ var app = builder.Build();
 
 // This will map the endpoints to the application and add the validation middleware
 app.MapGamesEndpoints();
+app.MapGenresEndpoints();
 
 // This will migrate the database to the latest version. It will create the database if it does not exist and apply any pending migrations.
 app.MigrateDb();

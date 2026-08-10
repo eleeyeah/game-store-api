@@ -1,29 +1,33 @@
 GET http://localhost:5225/games
 
 ###
-GET http://localhost:5225/games/5
+GET http://localhost:5225/games/3
 
 ###
-POST localhost:5225/games
+POST localhost:5225/games/
 Content-Type: application/json
 
 {
-    "name": "The Legend of Zelda: Breath of the Wild",
-    "genre": "Action-Adventure",
-    "price": 59.99,
-    "releaseDate": "2017-03-03"
+  "name": "Street Fighter - 2 ",
+  "genreId": "4",
+  "price": 89.99,
+  "releaseDate": "2019-05-03"
 }
 
 ###
-PUT localhost:5225/games/1
+PUT localhost:5225/games/3
 Content-Type: application/json
 
 {
-    "name": "Updated StreetFighter",
-    "genre": "Fighting",
-    "price": 50.00,
-    "releaseDate": "2023-01-01"
+  "name": "Street Fighter - 2 ",
+  "genreId": "4",
+  "price": 89.99,
+  "releaseDate": "2019-05-03"
   }
 
 ###
-DELETE localhost:5225/games/1
+DELETE localhost:5225/games/6
+
+###
+GET localhost:5225/genres
+
